@@ -11,6 +11,7 @@ const PUBLIC_TABS = [
 ];
 
 const RESTRICTED_TABS = [
+  { label: "Ferramentas", path: "/ferramentas", feature: "ferramentas" },
   { label: "Superintendências", path: "/superintendencias", feature: "superintendencias" },
 ];
 
@@ -36,16 +37,16 @@ function HeaderNavButton({ tab }) {
   );
 }
 
-// Abas da topbar. NÃO inclui Login/Sair — o controle de sessão vive dentro do
-// menu das três listras (AuthMenuItems). Aqui só mostramos navegação pública e,
-// quando o backend autoriza, a aba restrita (Superintendências).
+// Abas da topbar. Nao inclui Login/Sair; o controle de sessão vive dentro do
+// menu das tres listras (AuthMenuItems). Aqui mostramos navegação pública e,
+// quando o backend autoriza, as abas restritas.
 export default function HeaderNavTabs() {
   // Reage a login/logout (sessionchange) para reavaliar as abas visíveis.
   const { isAuthenticated } = useAuthSession();
   const [, setPermsVersion] = useState(0);
 
   // Ao montar logado (reload) ou ao logar, valida permissões no backend e
-  // força um re-render para refletir a visibilidade de Superintendências.
+  // força um re-render para refletir a visibilidade das abas restritas.
   useEffect(() => {
     let active = true;
     if (isAuthenticated && hasApiUrl()) {

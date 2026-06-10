@@ -9,6 +9,7 @@ import FeatureRoute from "./components/routes/FeatureRoute";
 import LoginStatusBadge from "./components/auth/LoginStatusBadge";
 import "./styles/global.css";
 import Superintendencias from "./components/superintendencias/Superintendencias";
+import Tools from "./components/tools/Tools.jsx";
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
@@ -25,10 +26,15 @@ ReactDOM.createRoot(document.getElementById("root")).render(
         <Route path="/home" element={<HomePageWrapper />} />
         <Route path="/dashboard" element={<Root />} />
         <Route path="/dados-centro" element={<Root />} />
-        {/* Rota restrita — exige autenticação + feature "superintendencias" */}
+        <Route
+          path="/ferramentas"
+          element={<FeatureRoute feature="ferramentas" element={<Tools />} />}
+        />
+        {/* Rotas restritas — exigem autenticação + feature autorizada */}
         <Route
           path="/superintendencias"
           element={<FeatureRoute feature="superintendencias" element={<Superintendencias />} />}
+          
         />
       </Routes>
     </Router>

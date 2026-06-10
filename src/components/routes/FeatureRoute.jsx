@@ -17,7 +17,7 @@ const DEV_USER = {
   picture: "",
   provider: "local",
   role: "admin",
-  allowedFeatures: ["superintendencias", "prodes"],
+  allowedFeatures: ["ferramentas", "superintendencias", "prodes"],
 };
 
 // Estados: 'pending' (validando) | 'allowed' | 'denied' | 'unauth'

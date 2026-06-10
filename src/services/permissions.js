@@ -60,6 +60,7 @@ export function canAccessFeature(feature) {
   const cached = getCachedPermissions();
   if (cached) {
     if (cached.role === 'admin') return true;
+    if (feature === 'ferramentas') return Boolean(cached.canAccessFerramentas);
     if (feature === 'superintendencias') return Boolean(cached.canAccessSuperintendencias);
     if (feature === 'prodes') return Boolean(cached.canAccessProdes);
     return Array.isArray(cached.allowedFeatures) && cached.allowedFeatures.includes(feature);
